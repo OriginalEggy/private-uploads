@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.json",
+  "productName": "Clipper",
+  "version": "0.11.6",
+  "identifier": "com.clipper.app",
+  "build": {
+    "beforeDevCommand": "cd ../ui && npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "cd ../ui && npm run build",
+    "frontendDist": "../ui/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Clipper",
+        "width": 860,
+        "height": 900,
+        "minWidth": 820,
+        "minHeight": 600,
+        "resizable": true,
+        "center": true,
+        "decorations": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' tauri: asset: https://asset.localhost; connect-src 'self' http://localhost:8000 ws://localhost:5173; img-src 'self' data: blob: asset: https://asset.localhost http://localhost:8000 http://localhost:5173; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src blob: http://localhost:8000 http://localhost:5173"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY4NjQwMUMwQ0ZDNjIzMUIKUldRYkk4YlB3QUZrYVBMNGVqUk1NdGZBdGRjdWl3TldoZHpHakg3VSs1ODVEMUZ5YmppdzBjaFlEUzhlK205RFlWQjlYbDJuRVVGSXRDaDFXZHF2UjZNSUZPTjEzUG9qM3cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzc3NDk5NTQ3CWZpbGU6Q2xpcHBlci5hcHAudGFyLmd6CkJseXlDVk9YRDVzOGdLTDU2aVA0c0JlNklLNDdSUHh6OW1LT1pVMktPUmc0WkkvTVpkNTFaZ2I2dUFObFlWUGZkUW5zOEFNWEtYejlXVTZIaEhKd0RRPT0K",
+      "endpoints": [
+        "https://github.com/castellanossfelipe/clipper-releases/releases/latest/download/latest.json"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": false,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/clipper-backend"
+    ],
+    "macOS": {
+      "signingIdentity": "-",
+      "entitlements": "entitlements.plist",
+      "minimumSystemVersion": "13.0"
+    },
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "nsis": {
+        "displayLanguageSelector": false,
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

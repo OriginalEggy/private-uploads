@@ -1,0 +1,11 @@
+openai-whisper
+sentence-transformers
+torch
+rank-bm25
+nltk
+groq
+numpy
+# Server dependencies (web app only)
+fastapi
+uvicorn[standard]
+python-multipart
